@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\ProjectAStar.exe
+Arguments: --input D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\fractional_rectangle.json --configuration E1 --output D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\cli_checks\fractional_rectangle_output
+Expected exit code: 1
+Actual exit code: 1
+
+App 1 benchmark failed: Robot input $.maps.M2_dead_end.obstacles_rect_x1y1x2y2[0][0]: must be an integer within the supported int range

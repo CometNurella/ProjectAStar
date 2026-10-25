@@ -1,0 +1,44 @@
+﻿[
+    {
+        "Test":  "core_tests",
+        "Expected":  0,
+        "Actual":  0,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "robot_self_test",
+        "Expected":  0,
+        "Actual":  0,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "unsupported_E4",
+        "Expected":  1,
+        "Actual":  1,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "width_zero",
+        "Expected":  1,
+        "Actual":  1,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "cell_size_zero",
+        "Expected":  1,
+        "Actual":  1,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "unsupported_origin",
+        "Expected":  1,
+        "Actual":  1,
+        "ExitCodeMatches":  true
+    },
+    {
+        "Test":  "fractional_rectangle",
+        "Expected":  1,
+        "Actual":  1,
+        "ExitCodeMatches":  true
+    }
+]

@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\ProjectAStar.exe
+Arguments: --configuration E4 --output D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\cli_checks\E4_output
+Expected exit code: 1
+Actual exit code: 1
+
+App 1 benchmark failed: Configuration must be E1, E2 or E3

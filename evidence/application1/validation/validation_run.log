@@ -1,0 +1,7 @@
+passed: True
+robot_pairs_verified: 42/42
+paired_robot_cost_agreements: 14/14
+status_counts: {'STATUS_OK': 33, 'STATUS_NO_PATH': 3, 'STATUS_INVALID': 6}
+reported_timing_runs: 360
+hashed_files: 86
+errors: 0

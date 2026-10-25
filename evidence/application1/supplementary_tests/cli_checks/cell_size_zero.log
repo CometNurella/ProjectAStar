@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\ProjectAStar.exe
+Arguments: --input D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\cell_size_zero.json --configuration E1 --output D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\cli_checks\cell_size_zero_output
+Expected exit code: 1
+Actual exit code: 1
+
+App 1 benchmark failed: Robot input $.cell_size: must be positive and produce finite grid world bounds

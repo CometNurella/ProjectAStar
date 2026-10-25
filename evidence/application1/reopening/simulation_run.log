@@ -1,0 +1,5 @@
+passed: True
+baseline: expansions=8772, unique=8736, reexpansions=36
+tolerance: expansions=8736, unique=8736, reexpansions=0
+baseline reopenings with identical symbolic cost: 36/36
+Scope: independent Python simulation; C++ engine unchanged.

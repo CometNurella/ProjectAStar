@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\CoreGridTests.exe
+Arguments:
+Expected exit code: 0
+Actual exit code: 0
+
+PASS: grid connectivity, costs, blocked corners/sources, bounds, and core reopening/counting

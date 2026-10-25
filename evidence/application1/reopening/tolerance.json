@@ -1,0 +1,11 @@
+{
+  "epsilon": 1e-09,
+  "status": "STATUS_NO_PATH",
+  "expansions": 8736,
+  "unique_expanded_cells": 8736,
+  "reexpansions": 0,
+  "reopened_cells": 0,
+  "reopening_events": 0,
+  "stale_or_closed_entries_skipped": 3391,
+  "events": []
+}

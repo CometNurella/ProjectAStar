@@ -1,0 +1,19 @@
+﻿{
+  "width": 3,
+  "height": 3,
+  "cell_size": 2,
+  "origin": "bottom-left",
+  "maps": {
+    "scale_test": {
+      "desc": "Check grid cost and world length",
+      "obstacles_rect_x1y1x2y2": [],
+      "cases": [
+        {
+          "id": "SCALE-1",
+          "Ct": [1, 1],
+          "n": [5, 5]
+        }
+      ]
+    }
+  }
+}

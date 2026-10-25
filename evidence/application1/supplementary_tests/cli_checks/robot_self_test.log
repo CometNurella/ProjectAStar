@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\ProjectAStar.exe
+Arguments: --self-test
+Expected exit code: 0
+Actual exit code: 0
+
+App 1 self-test passed: 39 checks; all 14 original cases and E1/E2/E3 costs.

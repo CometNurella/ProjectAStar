@@ -1,0 +1,18 @@
+{
+  "case": "M3-C5",
+  "experiment": "E1",
+  "python": "3.15.1",
+  "scope": "Independent Python simulation; not instrumented C++ output",
+  "priority_order": [
+    "f",
+    "h",
+    "insertion_serial"
+  ],
+  "relaxation": "candidate < previous - epsilon",
+  "engine_modified": false,
+  "passed": true,
+  "sha256": {
+    "ProjectAStar/Tests/validate_benchmarks.py": "230eb5d833b0099a2989ebb4817f9ce3b9e927d6593ae5a6e0f195caec4f1bb5",
+    "evidence/application1/reopening/reproduce_reopening.py": "cf6f54f951d420a416d196ec64bb4f97d43e80e41114b3b1b2356e1a3b1590a2"
+  }
+}

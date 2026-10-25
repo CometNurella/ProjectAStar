@@ -1,0 +1,6 @@
+﻿Executable: D:\VisualStudio\BTL_GT1\ProjectAStar\x64\Release\ProjectAStar.exe
+Arguments: --input D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\unsupported_origin.json --configuration E1 --output D:\VisualStudio\BTL_GT1\ProjectAStar\evidence\application1\supplementary_tests\cli_checks\unsupported_origin_output
+Expected exit code: 1
+Actual exit code: 1
+
+App 1 benchmark failed: Robot input $.origin: only 'bottom-left' is supported

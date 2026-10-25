@@ -1,0 +1,25 @@
+﻿{
+    "CapturedAt":  "2026-10-26T00:13:20.1888739+07:00",
+    "Branch":  "application",
+    "GitHead":  "45916d33dc3077dcd1b082a7160a6d166c66f1d6",
+    "Python":  "Python 3.15.1",
+    "VisualStudioVersion":  "18.0",
+    "VSInstallDir":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\",
+    "VCToolsVersion":  "14.51.36231",
+    "CompilerPath":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX86\\x86\\cl.exe",
+    "CompilerProductVersion":  "14.51.36260.0",
+    "CPU":  [
+                {
+                    "Name":  "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+                    "NumberOfCores":  6,
+                    "NumberOfLogicalProcessors":  12
+                }
+            ],
+    "RAMGiB":  15.85,
+    "Windows":  "Microsoft Windows 11 Pro",
+    "WindowsVersion":  "10.0.26200",
+    "WindowsBuild":  "26200",
+    "BenchmarkDirectory":  "output/report_app1_20261019",
+    "BenchmarkEnvironmentConfirmation":  "User confirmed: same machine, same Visual Studio/MSVC, Release/x64 for the 19 October benchmark.",
+    "Note":  "Environment captured now; historical equivalence is user-confirmed."
+}
