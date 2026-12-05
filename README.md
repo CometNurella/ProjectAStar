@@ -4,7 +4,7 @@ ProjectAStar is a C++ A* pathfinding project for finding collision-free robot ro
 
 Developed as academic work at Ho Chi Minh City University of Technology (HCMUT), Vietnam National University Ho Chi Minh City.
 
-**Repository:** [CometNurella/ProjectAStar](https://github.com/CometNurella/ProjectAStar). This README documents the **`application` branch**, checked at commit `8882fbd2d17022fabb831349888924b3ec78803e` on 10 October 2026. The default `main` branch contains the core; clone `application` to obtain the applications and tests described here.
+**Repository:** [CometNurella/ProjectAStar](https://github.com/CometNurella/ProjectAStar). This README documents the **`application` branch**, checked at commit `8882fbd2d17022fabb831349888924b3ec78803e` on 10 October 2026. The default branch is now `application`; clone it to obtain the applications and tests described here. The verification date above refers to the historical build, not a new build of the current revision.
 
 ## Table of Contents
 
@@ -44,7 +44,7 @@ The robot application uses a fully known static map and supplied endpoints `Ct` 
 | Independent result validation | Python 3 standard library; no Python packages required |
 | Version control | Git and GitHub |
 
-The documented application branch has no root CMake build or dependency manifest. OpenCV is not required for either application; the separate local `opencv-integration` work is outside this branch's setup instructions.
+The documented build uses the Visual Studio solution rather than a root CMake build or dependency manifest. OpenCV is not required for either application; the separate local `opencv-integration` work is outside this branch's setup instructions.
 
 ## Prerequisites and installation
 
@@ -55,40 +55,62 @@ The verified build configuration is **Windows, Release, x64**. Install:
 3. Python 3 if you want to run the independent benchmark validator.
 4. `nlohmann-json:x64-windows` through vcpkg as shown below.
 
-Open PowerShell and initialize the installed Visual Studio C++ environment for an x64 host and target. The following uses Visual Studio's installed discovery tool and Developer PowerShell module:
+Open **Developer PowerShell for Visual Studio** from the Start menu (or use Visual Studio's Tools > Command Line > Developer PowerShell). Select an x64 host and target environment. Confirm that `msbuild` is available:
 
 ```powershell
-$vsPath = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-Import-Module "$vsPath\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
-Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+Get-Command msbuild
 ```
 
 Clone the application branch:
 
 ```powershell
 git clone --branch application https://github.com/CometNurella/ProjectAStar.git
-cd ProjectAStar
+Set-Location .\ProjectAStar
 ```
 
-If you do not already have vcpkg, create a sibling installation from the project root:
+If you downloaded a ZIP instead, extract it and open Developer PowerShell in the extracted directory containing `ProjectAStar.slnx`.
+
+**Working directory:** All build, run, test, and validation commands below are relative to this solution directory. No machine-specific drive letters or user directories are required. Keep the working directory unchanged throughout.
+
+Install vcpkg alongside the repository, using the following directory layout:
+
+```text
+parent/
+  ProjectAStar/
+    ProjectAStar.slnx
+  vcpkg/
+```
+
+From the solution directory, clone vcpkg if the sibling directory does not already contain a vcpkg installation:
 
 ```powershell
 git clone https://github.com/microsoft/vcpkg.git ..\vcpkg
+```
+
+Then bootstrap and install the dependency (reuse the sibling installation if already present):
+
+```powershell
 & ..\vcpkg\bootstrap-vcpkg.bat
 & ..\vcpkg\vcpkg.exe install nlohmann-json:x64-windows
 & ..\vcpkg\vcpkg.exe integrate install
+```
+
+For the explicit MSBuild import below, resolve the sibling directory at runtime. This is necessary because MSBuild evaluates imports in individual project directories, not necessarily the solution directory. The command itself uses a relative path and does not require editing for another computer:
+
+```powershell
 $env:VCPKG_ROOT = (Resolve-Path ..\vcpkg).Path
 ```
 
-If vcpkg is already installed, run the install/integration commands using that installation's actual path and set `VCPKG_ROOT` to its absolute directory. Set it again when opening a new terminal. `integrate install` selects that vcpkg installation for the current user's MSBuild projects. The header `nlohmann/json.hpp` is not bundled in this repository.
+Repeat the last command when opening a new terminal. The header `nlohmann/json.hpp` is not bundled in this repository.
 
 This setup uses vcpkg's classic package installation and user-wide MSBuild integration. The bootstrap/integration steps follow [Microsoft's setup instructions](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-msbuild), and the package command follows the [install command reference](https://learn.microsoft.com/en-us/vcpkg/commands/install). Dependency provisioning was not repeated during README verification; the fresh project build uses the already installed JSON package and integration.
 
 ## Build
 
-From the cloned project root in Developer PowerShell initialized for an **x64 host and x64 target**, with `VCPKG_ROOT` set as above:
+From the solution directory in Developer PowerShell initialized for an **x64 host and x64 target**, run:
 
 ```powershell
+$env:VCPKG_ROOT = (Resolve-Path ..\vcpkg).Path
 msbuild .\ProjectAStar.slnx /m:1 /nr:false /p:Configuration=Release /p:Platform=x64 /p:PreferredToolArchitecture=x64 /p:TrackFileAccess=false "/p:ForceImportAfterCppTargets=$env:VCPKG_ROOT\scripts\buildsystems\msbuild\vcpkg.targets" /v:minimal /nologo
 ```
 
@@ -165,7 +187,7 @@ The applications require **no `.env` file, runtime API keys, or application envi
 | Campus | `--output DIR` | `app2_output` |
 | Campus | `--disconnect ID` | Remove incident roads for a test query; may repeat |
 
-Paths are relative to the current working directory unless absolute. Quote paths containing spaces.
+All documented file arguments are relative to the solution directory. The runners resolve relative paths against their current working directory. Quote paths containing spaces.
 
 The [robot input file](ProjectAStar/Benchmarks/robot/input/robot_cases.json) contains:
 
@@ -240,7 +262,7 @@ foreach ($query in @('A-G', 'C-G', 'E-B', 'A-A', 'F-A')) {
 python .\ProjectAStar\Tests\validate_benchmarks.py --root .\output
 ```
 
-Use a clean output directory for this fixture suite. The validator targets the built-in cases, so generate these robot records without `--input` and keep custom runs in a separate directory. It independently recomputes optimal routes and checks JSON/log agreement, legality, costs, failure contracts, and timing metadata.
+Use a clean output directory for this fixture suite (move any existing output aside before running the commands). The validator targets the built-in cases, so generate these robot records without `--input` and keep custom runs in a separate directory. It independently recomputes optimal routes and checks JSON/log agreement, legality, costs, failure contracts, and timing metadata.
 
 A complete successful run verifies **42 robot JSON/log pairs**, **16 campus JSON/log pairs**, and **8 comparison files**, then writes `output/validation_summary.json` with `passed: true`. Here, a JSON/log pair means one result JSON and its text log.
 
